@@ -45,12 +45,12 @@ function render(){
     (!query||[p.name,p.cat,p.tag,p.brand||"",p.description||""].some(v=>String(v).toLowerCase().includes(query))))
     .sort((a,b)=>(Number(/featured/i.test(b.tag))-Number(/featured/i.test(a.tag))) || b.rating-a.rating);
   document.getElementById("productGrid").innerHTML=list.length?list.map(p=>
-    '<article class="product"><div class="visual">'+productImage(p)+
-    '<span class="tag">'+p.off+'% OFF</span><button class="heart" onclick="wish(\''+p.id+'\')" aria-label="Toggle wishlist">'+
-    (wishlist.has(p.id)?"♥":"♡")+'</button></div><h3>'+p.name+'</h3>'+
+    '<article class="product"><a class="product-open" href="product/index.html?id='+encodeURIComponent(p.id)+'" aria-label="View '+p.name+'"><div class="visual">'+productImage(p)+
+    '<span class="tag">'+p.off+'% OFF</span></div><h3>'+p.name+'</h3>'+
     '<div class="rating">★ '+p.rating.toFixed(1)+' <span>Demo rating</span></div>'+
     '<div class="prices"><strong>'+money(p.price)+'</strong><span class="old">'+money(p.old)+'</span>'+
-    '<span class="off">'+p.off+'% OFF</span></div><button class="add" onclick="add(\''+p.id+'\')">🛒 Add to Cart</button></article>'
+    '<span class="off">'+p.off+'% OFF</span></div></a><button class="heart" onclick="wish(\''+p.id+'\')" aria-label="Toggle wishlist">'+
+    (wishlist.has(p.id)?"♥":"♡")+'</button><button class="add" onclick="add(\''+p.id+'\')">🛒 Add to Cart</button></article>'
   ).join(""):'<p>No products found. Try another search or category.</p>';
   document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===category));
 }
