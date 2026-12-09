@@ -1,23 +1,31 @@
 # QUICK SHOPPING
 
-Responsive e-commerce storefront — Design 1 (Modern Purple).
+Responsive e-commerce storefront using Design 1 (purple and yellow theme).
 
 ## Frontend structure
-- `index.html` — homepage markup
-- `includes/header.html` — reusable site header and navigation
-- `includes/footer.html` — reusable site footer
-- `js/include.js` — loads shared HTML fragments before the storefront app
-- `js/app.js` — search, category filters, cart and wishlist interactions
-- `css/style.css` — responsive styling
+- index.html — homepage markup
+- includes/header.html — shared site header
+- includes/footer.html — shared site footer
+- js/include.js — loads shared header/footer, then app script
+- js/app.js — homepage interactions and sample product catalogue
+- css/style.css — responsive styling
+- docs/QUICK_SHOPPING_Diagrams.md — customer navigation graph and logical JSON ER diagram
 
 ## Data and pictures
-JSON data and product picture assets are maintained separately in [rohithotels/ecommersdata](https://github.com/rohithotels/ecommersdata). The product photo set contains category images for fashion, mobiles, electronics, sports and books.
+JSON collections and product pictures are stored separately in https://github.com/rohithotels/ecommersdata.
+
+Product category images are loaded from:
+- pictures/products/fashion.jpg
+- pictures/products/mobile.jpg
+- pictures/products/electronics.jpg
+- pictures/products/sports.jpg
+- pictures/products/books.jpg
 
 ## Run locally
-Run from a local web server (for example, VS Code Live Server) because the header and footer are loaded using `fetch()`; opening `index.html` directly with `file://` will block those includes.
+Serve the folder using a local web server (for example, VS Code Live Server or python -m http.server). The shared header/footer use fetch(), so opening the HTML directly as a file:// URL will not load them.
 
-## Current prototype features
-Responsive homepage, sample product catalogue, search, category filters, cart drawer, wishlist and newsletter interaction. Authentication, persistent cart/orders, checkout, online payment, delivery tracking and admin operations still require the PHP backend.
+## Prototype status
+Responsive homepage, sample product catalogue, search, category filters, cart drawer, wishlist and newsletter interaction are included. Login, checkout, payment, order tracking, admin operations and persistent customer data require the GoDaddy PHP backend.
 
 ## Security
-Do not expose private JSON files, credentials or payment secrets in browser JavaScript. The PHP backend should read and write protected JSON data on the server.
+The repositories are public. Do not put real customer details, addresses, password hashes, payment records, private uploads or production backups in public JSON files. The PHP backend should read and write protected server-side JSON files; browser JavaScript should call backend endpoints rather than accessing private data directly.
