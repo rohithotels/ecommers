@@ -209,3 +209,16 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 .tryon-promo-icon{font-size:46px;white-space:nowrap}
 .detail-tryon-link{grid-column:1/-1;display:block;text-align:center;padding:11px;border:1px solid #d9c4ed;border-radius:9px;background:#f8f2fd;color:var(--p);font-size:12px;font-weight:900}
 @media(max-width:600px){.tryon-home-promo{padding:17px}.tryon-home-promo h2{font-size:18px}.tryon-promo-icon{font-size:31px}}
+
+/* Four-angle, crisp vector mannequin studio */
+.view-controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.view-angle,.view-spin{border:1px solid #e5dcec;background:#fff;color:#62536f;border-radius:22px;padding:8px 13px;font-size:11px;font-weight:850;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.view-angle.active{background:var(--p);border-color:var(--p);color:#fff}
+.view-spin{margin-left:5px;background:#fff8dd;border-color:#f2df9b;color:#684d00}
+.view-angle:focus-visible,.view-spin:focus-visible{outline:3px solid #b88ce2;outline-offset:2px}
+.mannequin-wrap{perspective:1100px;transform-style:preserve-3d}
+.mannequin-wrap svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision;backface-visibility:hidden;will-change:opacity,transform}
+.mannequin-wrap.is-turning{animation:mannequinTurn .42s cubic-bezier(.2,.75,.25,1)}
+@keyframes mannequinTurn{0%{transform:rotateY(0) scale(1);opacity:1}48%{transform:rotateY(82deg) scale(.94);opacity:.18}52%{transform:rotateY(-82deg) scale(.94);opacity:.18}100%{transform:rotateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mannequin-wrap.is-turning{animation:none}.view-angle,.view-spin{transition:none}}
+@media(max-width:600px){.view-controls{gap:5px}.view-angle,.view-spin{padding:8px 10px;font-size:10px}.view-spin{margin-left:0}}
