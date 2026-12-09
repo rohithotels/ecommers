@@ -222,3 +222,15 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 @keyframes mannequinTurn{0%{transform:rotateY(0) scale(1);opacity:1}48%{transform:rotateY(82deg) scale(.94);opacity:.18}52%{transform:rotateY(-82deg) scale(.94);opacity:.18}100%{transform:rotateY(0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.mannequin-wrap.is-turning{animation:none}.view-angle,.view-spin{transition:none}}
 @media(max-width:600px){.view-controls{gap:5px}.view-angle,.view-spin{padding:8px 10px;font-size:10px}.view-spin{margin-left:0}}
+
+/* Realistic rigged 3D fitting room */
+.mannequin-wrap{max-width:470px;height:455px;position:relative;isolation:isolate}
+#tryon3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:pan-y;cursor:grab}
+#tryon3dCanvas:active{cursor:grabbing}
+.mannequin-wrap #mannequinSvg{display:none}
+.mannequin-wrap.is-3d-fallback #tryon3dCanvas{display:none}
+.mannequin-wrap.is-3d-fallback #mannequinSvg{display:block}
+.tryon3d-status{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);max-width:90%;padding:8px 13px;border:1px solid #e9dff1;border-radius:22px;background:#fffdf0eF;color:#675775;font-size:11px;font-weight:750;white-space:nowrap;box-shadow:0 3px 14px #28104412}
+.tryon3d-status[hidden]{display:none}
+.mannequin-wrap.is-3d-ready #mannequinSvg{display:none}
+@media(max-width:600px){.mannequin-wrap{height:390px}.tryon3d-status{font-size:10px;max-width:95%;white-space:normal;text-align:center}}
