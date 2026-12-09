@@ -78,6 +78,7 @@ async function loadCharacter(kind){
   const idleClip=gltf.animations.find(clip=>/idle/i.test(clip.name))||gltf.animations[0];
   if(idleClip)mixer.clipAction(idleClip).play();
   setView(latestState.viewIndex,false);
+  applyOutfit(latestState.outfit||{},kind);
   showStatus("",false);
   wrap.classList.add("is-3d-ready");wrap.classList.remove("is-3d-fallback");
 }
