@@ -1,6 +1,6 @@
 const DATA_URL = "https://raw.githubusercontent.com/rohithotels/ecommersdata/main/data/products.json";
 const products = [];
-const categoryNames = {CAT001:"Fashion",CAT002:"Mobile",CAT003:"Electronics",CAT004:"Sports",CAT005:"Books"};
+const categoryNames = {CAT001:"Men's Clothing",CAT008:"Women's Clothing",CAT002:"Smartphones",CAT003:"Electronics",CAT004:"Sports",CAT005:"Books",CAT006:"Home & Kitchen",CAT007:"Accessories"};
 const tags = ["Bestseller","Trending","Popular","New arrival","Featured"];
 let cart=(()=>{try{return JSON.parse(localStorage.getItem("quickShoppingCart")||"[]")}catch{return []}})(), wishlist=new Set(), category="All", query="", searchCategory="All", activeSuggestion=-1;
 const money=n=>"₹"+Number(n).toLocaleString("en-IN");
