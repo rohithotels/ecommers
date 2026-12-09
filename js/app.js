@@ -2,7 +2,7 @@ const DATA_URL = "https://raw.githubusercontent.com/rohithotels/ecommersdata/mai
 const products = [];
 const categoryNames = {CAT001:"Fashion",CAT002:"Mobile",CAT003:"Electronics",CAT004:"Sports",CAT005:"Books"};
 const tags = ["Bestseller","Trending","Popular","New arrival","Featured"];
-let cart=[], wishlist=new Set(), category="All", query="";
+let cart=[], wishlist=new Set(), category="All", query="", searchCategory="All", activeSuggestion=-1;
 const money=n=>"₹"+Number(n).toLocaleString("en-IN");
 
 function safeImageUrl(url){
@@ -41,7 +41,8 @@ async function loadProducts(){
 }
 function render(){
   const list=products.filter(p=>(category==="All"||p.cat===category)&&
-    (p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)))
+    (searchCategory==="All"||p.cat===searchCategory)&&
+    (!query||[p.name,p.cat,p.tag,p.brand||"",p.description||""].some(v=>String(v).toLowerCase().includes(query))))
     .sort((a,b)=>(Number(/featured/i.test(b.tag))-Number(/featured/i.test(a.tag))) || b.rating-a.rating);
   document.getElementById("productGrid").innerHTML=list.length?list.map(p=>
     '<article class="product"><div class="visual">'+productImage(p)+
@@ -75,9 +76,57 @@ function openCart(){updateCart();document.getElementById("drawer").classList.add
 function closeCart(){document.getElementById("drawer").classList.remove("open")}
 function checkout(){toast(cart.length?"Checkout will be connected to the PHP + JSON backend.":"Your cart is empty.")}
 function toast(m){let t=document.getElementById("toastBox");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+function searchText(p){return [p.name,p.cat,p.tag,p.brand||"",p.description||""].join(" ").toLowerCase()}
+function closeSuggestions(){const box=document.getElementById("searchSuggestions");if(box){box.hidden=true;document.getElementById("searchInput").setAttribute("aria-expanded","false")}activeSuggestion=-1}
+function chooseSearch(value,cat){const input=document.getElementById("searchInput");const select=document.getElementById("searchCategory");input.value=value;select.value=cat||"All";query=value.trim().toLowerCase();searchCategory=select.value;category="All";render();closeSuggestions();document.getElementById("products").scrollIntoView({behavior:"smooth"});}
+function showSuggestions(){
+ const box=document.getElementById("searchSuggestions"), input=document.getElementById("searchInput");
+ if(!box||!products.length)return;
+ const term=input.value.trim().toLowerCase(), cat=document.getElementById("searchCategory").value;
+ const matches=products.filter(p=>(cat==="All"||p.cat===cat)&&(!term||searchText(p).includes(term))).slice(0,6);
+ const categoryMatches=["Fashion","Mobile","Electronics","Sports","Books"].filter(x=>(cat==="All"||x===cat)&&(!term||x.toLowerCase().includes(term)));
+ let html="";
+ if(!term){
+  html='<div class="suggestion-heading">Popular searches</div>'+["Smartphone","Headphones","Sneakers","Books","Sports"].map(x=>'<button type="button" class="suggestion-row" role="option" data-search="'+x+'"><span class="suggestion-icon">⌕</span><span>'+x+'</span><small>Popular</small></button>').join("");
+  html+='<div class="suggestion-heading">Shop by category</div>'+categoryMatches.map(x=>'<button type="button" class="suggestion-row" role="option" data-category="'+x+'"><span class="suggestion-icon">▦</span><span>'+x+'</span><small>Category</small></button>').join("");
+ }else{
+  html='<div class="suggestion-heading">Products and suggestions</div>';
+  html+=matches.map(p=>'<button type="button" class="suggestion-row" role="option" data-product="'+p.id+'"><span class="suggestion-icon">⌕</span><span>'+p.name+'</span><small>'+p.cat+'</small></button>').join("");
+  html+=categoryMatches.map(x=>'<button type="button" class="suggestion-row" role="option" data-category="'+x+'"><span class="suggestion-icon">▦</span><span>Search in '+x+'</span><small>Category</small></button>').join("");
+  if(!matches.length&&!categoryMatches.length)html+='<div class="suggestion-empty">No suggestions found. Press Enter to search all products.</div>';
+ }
+ box.innerHTML=html;box.hidden=false;input.setAttribute("aria-expanded","true");activeSuggestion=-1;
+}
+function runSearch(){
+ const input=document.getElementById("searchInput"), select=document.getElementById("searchCategory");
+ query=input.value.trim().toLowerCase();searchCategory=select.value;category="All";closeSuggestions();render();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+ const url=new URL(location.href);query?url.searchParams.set("q",input.value.trim()):url.searchParams.delete("q");
+ searchCategory!=="All"?url.searchParams.set("category",searchCategory):url.searchParams.delete("category");
+ history.replaceState({}, "", url);
+}
 document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){category=b.dataset.filter;render()}});
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();category="All";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})});
-document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();category="All";render()});
+const searchInput=document.getElementById("searchInput"), suggestions=document.getElementById("searchSuggestions");
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();runSearch()});
+searchInput.addEventListener("focus",showSuggestions);
+searchInput.addEventListener("input",()=>{showSuggestions();query=searchInput.value.trim().toLowerCase();searchCategory=document.getElementById("searchCategory").value;category="All";render()});
+document.getElementById("searchCategory").addEventListener("change",()=>{searchCategory=document.getElementById("searchCategory").value;showSuggestions();query=searchInput.value.trim().toLowerCase();category="All";render()});
+document.getElementById("clearSearch").addEventListener("click",()=>{searchInput.value="";searchInput.focus();query="";showSuggestions();render()});
+suggestions.addEventListener("click",e=>{const row=e.target.closest("[data-search],[data-product],[data-category]");if(!row)return;
+ if(row.dataset.product){const p=products.find(x=>x.id===row.dataset.product);if(p)chooseSearch(p.name,p.cat)}
+ else if(row.dataset.category){document.getElementById("searchCategory").value=row.dataset.category;chooseSearch(searchInput.value,row.dataset.category)}
+ else chooseSearch(row.dataset.search,document.getElementById("searchCategory").value);
+});
+searchInput.addEventListener("keydown",e=>{
+ const rows=[...suggestions.querySelectorAll(".suggestion-row")];
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();activeSuggestion=(activeSuggestion+(e.key==="ArrowDown"?1:-1)+rows.length)%rows.length;rows.forEach((r,i)=>r.classList.toggle("selected",i===activeSuggestion));}
+ if(e.key==="Escape")closeSuggestions();
+ if(e.key==="Enter"&&activeSuggestion>=0&&rows[activeSuggestion]){e.preventDefault();rows[activeSuggestion].click();}
+});
+document.addEventListener("click",e=>{if(!e.target.closest("#searchForm"))closeSuggestions()});
+document.getElementById("searchCategory").value=new URLSearchParams(location.search).get("category")||"All";
+searchInput.value=new URLSearchParams(location.search).get("q")||"";
 document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>selectCat(a.dataset.cat)));
 document.getElementById("subscribeForm").addEventListener("submit",e=>{e.preventDefault();toast("Thanks for subscribing!");e.target.reset()});
-loadProducts();
+loadProducts().then(()=>{if(searchInput.value){query=searchInput.value.trim().toLowerCase();searchCategory=document.getElementById("searchCategory").value;render()}});
+
