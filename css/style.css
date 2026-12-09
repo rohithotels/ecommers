@@ -251,3 +251,33 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 /* Never show a misleading illustrated outfit if the real 3D model fails to load. */
 .mannequin-wrap.is-3d-fallback #mannequinSvg,
 .mannequin-wrap.is-3d-fallback #tryon3dCanvas{visibility:hidden}
+
+/* QUICK SHOPPING premium five-slide homepage carousel */
+.home-carousel-section{padding:18px 0 13px}
+.home-carousel{position:relative;height:clamp(310px,34vw,475px);min-height:310px;border-radius:22px;overflow:hidden;background:#25103a;isolation:isolate;box-shadow:0 14px 35px #24103a20}
+.home-carousel-track,.home-slide{position:absolute;inset:0}
+.home-slide{opacity:0;visibility:hidden;transition:opacity .85s ease;pointer-events:none}
+.home-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+.home-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.025);transition:transform 6s ease}
+.home-slide.is-active>img{transform:scale(1.09)}
+.home-slide-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,8,39,.88) 0%,rgba(38,13,59,.69) 43%,rgba(30,12,45,.08) 100%),linear-gradient(0deg,rgba(22,8,34,.22),transparent 50%)}
+.home-slide-copy{position:absolute;left:clamp(24px,6vw,82px);top:50%;transform:translateY(-50%);width:min(560px,66%);color:#fff}
+.home-slide-kicker{display:inline-block;color:#ffe17a;font-size:11px;font-weight:950;letter-spacing:2px;margin-bottom:15px}
+.home-slide-copy h1,.home-slide-copy h2{font-size:clamp(36px,5.1vw,68px);line-height:1.04;letter-spacing:-2.1px;margin:0 0 15px;font-weight:950}
+.home-slide-copy h1 em,.home-slide-copy h2 em{font-style:normal;color:#ffd72e}
+.home-slide-copy p{max-width:430px;color:#f5edf9;font-size:clamp(13px,1.3vw,16px);line-height:1.65;margin:0 0 24px}
+.home-slide-cta{display:inline-flex;align-items:center;gap:18px;padding:13px 21px;border-radius:28px;background:#ffd72e;color:#281044;font-weight:900;font-size:13px;box-shadow:0 7px 18px #1d0b2d40;transition:transform .2s,background .2s}
+.home-slide-cta:hover{transform:translateY(-2px);background:#ffe36a}
+.home-slide-cta span{font-size:19px;line-height:12px}
+.home-slide-index{position:absolute;right:28px;top:25px;color:#fff;font-size:19px;font-weight:950;letter-spacing:1px;text-shadow:0 2px 9px #0008}
+.home-slide-index i{font-style:normal;font-size:12px;color:#ffffffb8}
+.home-carousel-controls{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:7px 10px;border:1px solid #ffffff45;border-radius:30px;background:#1e0d30a8;backdrop-filter:blur(12px)}
+.home-carousel-arrow,.home-carousel-pause{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff70;border-radius:50%;background:#ffffff18;color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.home-carousel-arrow:hover,.home-carousel-pause:hover{background:#ffffff38;transform:scale(1.06)}
+.home-carousel-pause{font-size:13px;font-weight:900}
+.home-carousel-dots{display:flex;align-items:center;gap:8px}
+.home-carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:9px;background:#ffffff80;cursor:pointer;transition:width .25s,background .25s}
+.home-carousel-dots button.is-active{width:25px;background:#ffd72e}
+.home-carousel-arrow:focus-visible,.home-carousel-pause:focus-visible,.home-carousel-dots button:focus-visible,.home-slide-cta:focus-visible{outline:3px solid #ffd72e;outline-offset:3px}
+@media(max-width:700px){.home-carousel-section{padding:12px 0 8px}.home-carousel{height:390px;min-height:390px;border-radius:16px}.home-slide>img{object-position:58% center}.home-slide-shade{background:linear-gradient(90deg,rgba(24,8,39,.82),rgba(38,13,59,.35)),linear-gradient(0deg,rgba(22,8,34,.28),transparent 70%)}.home-slide-copy{left:22px;top:46%;width:83%}.home-slide-copy h1,.home-slide-copy h2{font-size:clamp(34px,9vw,48px);letter-spacing:-1.5px}.home-slide-copy p{font-size:13px;max-width:310px}.home-slide-kicker{font-size:9px;letter-spacing:1.4px}.home-slide-index{top:17px;right:17px;font-size:15px}.home-carousel-controls{bottom:14px;gap:9px;padding:6px 8px}.home-carousel-arrow,.home-carousel-pause{width:31px;height:31px}.home-carousel-dots{gap:6px}}
+@media(prefers-reduced-motion:reduce){.home-slide,.home-slide>img,.home-carousel-arrow,.home-carousel-pause,.home-slide-cta,.home-carousel-dots button{transition:none!important}.home-slide.is-active>img{transform:none}}
