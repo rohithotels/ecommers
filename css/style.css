@@ -199,3 +199,13 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 .tryon-note{display:flex;gap:10px;margin-top:15px;padding:12px;background:#faf7fd;border-radius:10px;color:#786d82}.tryon-note>span{font-size:20px;color:var(--p)}.tryon-note p{font-size:10px;line-height:1.5;margin:0}.tryon-note b{font-size:11px;color:var(--deep)}
 @media(max-width:900px){.tryon-layout{grid-template-columns:1fr}.tryon-stage-panel{max-width:620px;width:100%;margin:auto}.wardrobe-grid{max-height:none}}
 @media(max-width:600px){.tryon-page{width:94%}.tryon-hero{margin:12px 0;padding:21px 18px}.tryon-hero p{font-size:12px;max-width:290px}.tryon-hero-icon{font-size:55px}.tryon-stage-panel,.tryon-wardrobe{padding:13px}.mannequin-stage{min-height:410px}.mannequin-wrap{height:390px}.wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wardrobe-photo{height:135px}.tryon-tools{grid-template-columns:1fr 125px}.tryon-stage-head h2,.wardrobe-head h2{font-size:18px}}
+
+/* Virtual try-on home promotion and product shortcut */
+.tryon-home-promo{margin:18px auto 12px;padding:22px 28px;border-radius:16px;background:linear-gradient(100deg,#f0e5fb,#fff7e8);display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #e8dcf2}
+.tryon-home-promo span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:var(--p)}
+.tryon-home-promo h2{margin:5px 0;color:var(--deep);font-size:22px}
+.tryon-home-promo p{margin:0 0 10px;color:#70647d;font-size:12px}
+.tryon-home-promo a{font-size:12px;font-weight:900;color:var(--p)}
+.tryon-promo-icon{font-size:46px;white-space:nowrap}
+.detail-tryon-link{grid-column:1/-1;display:block;text-align:center;padding:11px;border:1px solid #d9c4ed;border-radius:9px;background:#f8f2fd;color:var(--p);font-size:12px;font-weight:900}
+@media(max-width:600px){.tryon-home-promo{padding:17px}.tryon-home-promo h2{font-size:18px}.tryon-promo-icon{font-size:31px}}
