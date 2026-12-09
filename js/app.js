@@ -2,7 +2,7 @@ const DATA_URL = "https://raw.githubusercontent.com/rohithotels/ecommersdata/mai
 const products = [];
 const categoryNames = {CAT001:"Fashion",CAT002:"Mobile",CAT003:"Electronics",CAT004:"Sports",CAT005:"Books"};
 const tags = ["Bestseller","Trending","Popular","New arrival","Featured"];
-let cart=[], wishlist=new Set(), category="All", query="", searchCategory="All", activeSuggestion=-1;
+let cart=(()=>{try{return JSON.parse(localStorage.getItem("quickShoppingCart")||"[]")}catch{return []}})(), wishlist=new Set(), category="All", query="", searchCategory="All", activeSuggestion=-1;
 const money=n=>"₹"+Number(n).toLocaleString("en-IN");
 
 function safeImageUrl(url){
@@ -61,7 +61,8 @@ function minis(id,arr){
 function selectCat(c){category=c;query="";document.getElementById("searchInput").value="";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);const count=document.getElementById("wishCount");if(count)count.textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
 function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div><button class="add" onclick="add(\''+p.id+'\')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});updateCart();toast("Product added to your cart")}
+function saveCart(){localStorage.setItem("quickShoppingCart",JSON.stringify(cart))}
+function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});saveCart();updateCart();toast("Product added to your cart")}
 function updateCart(){
   const cartCount=document.getElementById("cartCount");
   if(cartCount) cartCount.textContent=cart.reduce((s,x)=>s+x.qty,0);
@@ -70,8 +71,8 @@ function updateCart(){
   document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return '<div class="cartRow"><div class="thumb">'+(p?productImage(p):"🛍️")+'</div><div><b>'+p.name+'</b><small>'+money(p.price)+' × '+x.qty+'</small><button onclick="qty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="qty(\''+p.id+'\',1)">+</button></div><button class="remove" onclick="removeItem(\''+p.id+'\')">Remove</button></div>'}).join(""):'<p style="text-align:center;color:#777;padding:35px 8px">Your cart is empty. Add products you love!</p>';
   document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0));
 }
-function qty(id,n){let x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCart()}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function qty(id,n){let x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id);saveCart();updateCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart();updateCart()}
 function openCart(){updateCart();document.getElementById("drawer").classList.add("open")}
 function closeCart(){document.getElementById("drawer").classList.remove("open")}
 function checkout(){toast(cart.length?"Checkout will be connected to the PHP + JSON backend.":"Your cart is empty.")}
