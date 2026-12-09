@@ -1,191 +1,82 @@
-# QUICK SHOPPING — Navigation and Data Model
+# QUICK SHOPPING — Navigation Graph and JSON ER Model
 
-This document describes the current homepage prototype and planned customer journeys. Account, checkout, payment and order tracking screens require the PHP backend and are not yet implemented.
+This documentation is based on the current GitHub repositories as inspected on 9 December 2026.
 
-## 1. Customer navigation graph
+## 1. Current customer navigation
 
-~~~mermaid
+```mermaid
 flowchart TD
-  A[Home / index.html] --> H[Shared header]
-  H --> S[Search products]
-  H --> C[Browse categories]
-  H --> P[Product listing]
-  H --> W[Wishlist]
-  H --> L[Login / Register]
-  P --> D[Product details]
-  D --> W
-  D --> K[Shopping cart]
-  W --> K
-  K --> CO[Checkout]
-  CO --> AU{Signed in?}
-  AU -- No --> L
-  AU -- Yes --> AD[Select delivery address]
-  L --> AD
-  AD --> PAY[Payment: UPI / Card / COD]
-  PAY --> OC[Order confirmation]
-  OC --> T[Track order]
-  L --> PR[User profile]
-  PR --> OH[Order history]
-  A --> F[Shared footer]
-  F --> HELP[Help / Contact / Policies]
-~~~
+  H[Home: index.html] --> SH[Shared header]
+  H --> CAT[Shop by category]
+  H --> SEARCH[Product search]
+  H --> FILTER[Featured product filters]
+  CAT --> FILTER
+  SEARCH --> FILTER
+  FILTER --> CARDS[Product cards]
+  CARDS --> DRAWER[Homepage cart drawer]
+  CARDS --> WISH[Wishlist interaction]
+  SH --> PRODUCTS[products/index.html]
+  SH --> CART[cart/index.html]
+  SH --> WISHLIST[wishlist/index.html]
+  SH --> PROFILE[profile/index.html]
+  SH --> LOGIN[login/index.html]
+  SH --> REGISTER[register/index.html]
+  SH --> TRACK[track-order/index.html]
+  CART --> CHECKOUT[checkout/index.html]
+  PROFILE --> LOGIN
+  PROFILE --> REGISTER
+  H --> FOOT[Shared footer]
+  FOOT --> TRACK
+```
 
-## 2. Logical ER diagram for JSON collections
+The homepage currently supports category filtering, product search, a browser-only cart drawer, and a browser-only wishlist. Separate page folders exist for products, cart, login, registration, profile, wishlist, checkout and order tracking. The inner pages are UI prototypes; server-backed account, cart, payment and order operations are not yet implemented.
 
-These are JSON collections, not SQL tables. IDs stored in JSON records express references; the PHP backend must validate those references.
+## 2. Confirmed JSON relationship
 
-~~~mermaid
+Only `data/categories.json` and `data/products.json` currently contain populated catalogue records. Their current fields establish one confirmed relationship:
+
+```mermaid
 erDiagram
-  USERS ||--o{ ADDRESSES : has
-  USERS ||--o| CARTS : owns
-  CARTS ||--|{ CART_ITEMS : contains
-  PRODUCTS ||--o{ CART_ITEMS : selected
-  CATEGORIES ||--o{ PRODUCTS : groups
-  USERS ||--o{ ORDERS : places
-  ADDRESSES ||--o{ ORDERS : delivers_to
-  ORDERS ||--|{ ORDER_ITEMS : contains
-  PRODUCTS ||--o{ ORDER_ITEMS : ordered
-  ORDERS ||--o| PAYMENTS : paid_by
-  ORDERS ||--o| DELIVERY : shipped_as
-  USERS ||--o{ REVIEWS : writes
-  PRODUCTS ||--o{ REVIEWS : receives
-  USERS ||--o{ WISHLISTS : owns
-  PRODUCTS ||--o{ INVENTORY : stocked_as
-  COUPONS }o--o{ ORDERS : discounts
-  ADMINS ||--o{ PRODUCTS : manages
-
-  USERS {
-    string user_id PK
-    string name
-    string email
-    string phone
-    string password_hash
-    string status
-  }
-  ADDRESSES {
-    string address_id PK
-    string user_id FK
-    string address
-    string city
-    string pincode
-  }
+  CATEGORIES ||--o{ PRODUCTS : category_id
   CATEGORIES {
-    string category_id PK
+    string id PK
     string name
     string slug
-    string parent_category_id
+    string image
+    boolean active
   }
   PRODUCTS {
-    string product_id PK
+    string id PK
     string category_id FK
     string name
     number price
-    number stock
-    string image_path
+    number mrp
+    number discount_percent
+    number rating
+    string image
     boolean active
   }
-  CARTS {
-    string cart_id PK
-    string user_id FK
-    string status
-  }
-  CART_ITEMS {
-    string cart_item_id PK
-    string cart_id FK
-    string product_id FK
-    number quantity
-  }
-  ORDERS {
-    string order_id PK
-    string user_id FK
-    string address_id FK
-    number total
-    string status
-  }
-  ORDER_ITEMS {
-    string order_item_id PK
-    string order_id FK
-    string product_id FK
-    number quantity
-    number unit_price
-  }
-  PAYMENTS {
-    string payment_id PK
-    string order_id FK
-    string method
-    number amount
-    string status
-  }
-  DELIVERY {
-    string delivery_id PK
-    string order_id FK
-    string tracking_code
-    string status
-  }
-  REVIEWS {
-    string review_id PK
-    string user_id FK
-    string product_id FK
-    number rating
-    string comment
-  }
-  WISHLISTS {
-    string wishlist_id PK
-    string user_id FK
-    string product_ids
-  }
-  COUPONS {
-    string coupon_id PK
-    string code
-    number discount_value
-    string expiry
-  }
-  INVENTORY {
-    string inventory_id PK
-    string product_id FK
-    number quantity
-  }
-  ADMINS {
-    string admin_id PK
-    string email
-    string password_hash
-    string role
-  }
-~~~
+```
 
-## 3. JSON repository structure
+The category IDs (CAT001–CAT005) referenced by products match the category records. This is a logical reference between JSON records, not a database-enforced foreign key.
 
-~~~text
-ecommersdata/
-├── data/
-│   ├── users.json
-│   ├── admins.json
-│   ├── products.json
-│   ├── categories.json
-│   ├── subcategories.json
-│   ├── carts.json
-│   ├── wishlists.json
-│   ├── orders.json
-│   ├── order_items.json
-│   ├── payments.json
-│   ├── addresses.json
-│   ├── reviews.json
-│   ├── coupons.json
-│   ├── inventory.json
-│   ├── delivery.json
-│   ├── notifications.json
-│   └── settings.json
-└── pictures/
-    ├── products/
-    ├── users/
-    └── banners/
-~~~
+## 3. Remaining JSON collections
 
-## 4. Deployment and security notes
+The data repository also contains these JSON files: `addresses.json`, `admins.json`, `carts.json`, `coupons.json`, `delivery.json`, `inventory.json`, `notifications.json`, `order_items.json`, `orders.json`, `payments.json`, `reviews.json`, `settings.json`, `subcategories.json`, `users.json`, and `wishlists.json`.
 
-- Frontend code lives in rohithotels/ecommers.
-- JSON data and pictures live in rohithotels/ecommersdata.
-- Use the GoDaddy PHP backend as the only component that reads/writes protected JSON files.
-- Do not put real customer data, password hashes, payment details, private profile photos, or production backups in a public GitHub repository.
-- Use server-side password hashing, validate all input, and keep payment secrets on the server.
-- The current homepage cart and wishlist are browser-only demo interactions until backend APIs are connected.
+Most are currently empty array placeholders; `settings.json` is an empty object. Their field definitions and relationships are therefore not confirmed yet. Proposed links such as users-to-addresses, users-to-orders, orders-to-payments/delivery, and orders-to-order_items must be finalized when the PHP + JSON API is designed. There is no separate `cart_items.json` collection in the current repository; cart line items should be specified inside `carts.json` or added as a new file deliberately.
+
+## 4. Repository structure
+
+- Frontend: [rohithotels/ecommers](https://github.com/rohithotels/ecommers)
+- JSON data and pictures: [rohithotels/ecommersdata](https://github.com/rohithotels/ecommersdata)
+- Product images: `pictures/products/fashion.jpg`, `mobile.jpg`, `electronics.jpg`, `sports.jpg`, `books.jpg`
+- Frontend pages: root `index.html`, plus `products/`, `cart/`, `login/`, `register/`, `profile/`, `wishlist/`, `checkout/`, and `track-order/`, each with an `index.html`.
+
+## 5. Deployment and security
+
+- Keep the live JSON files outside the public web root on GoDaddy.
+- The PHP backend must be the only component that reads or writes protected JSON data.
+- Never commit real customer data, password hashes, payment information, private user photos, API secrets, or production backups to these public repositories.
+- Add and validate schemas for each JSON collection before enabling production operations.
+- The current browser cart and wishlist are prototype-only and do not synchronize across devices or users.
