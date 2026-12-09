@@ -1,21 +1,77 @@
-const products=[
-{id:1,name:"Men Denim Jacket",cat:"Fashion",price:1499,old:2499,off:40,rating:4.5,emoji:"🧥",tag:"Bestseller"},{id:2,name:"Women's Summer Dress",cat:"Fashion",price:999,old:1999,off:50,rating:4.6,emoji:"👗",tag:"Trending"},{id:3,name:"Classic Running Shoes",cat:"Sports",price:2299,old:3499,off:34,rating:4.4,emoji:"👟",tag:"Popular"},{id:4,name:"Wireless Headphones",cat:"Electronics",price:1299,old:2999,off:57,rating:4.5,emoji:"🎧",tag:"Hot Deal"},{id:5,name:"Smartphone 128GB",cat:"Mobile",price:14999,old:18999,off:21,rating:4.7,emoji:"📱",tag:"New"},{id:6,name:"Smart Watch",cat:"Electronics",price:2999,old:4999,off:40,rating:4.6,emoji:"⌚",tag:"Deal"},{id:7,name:"Cricket Bat",cat:"Sports",price:1499,old:2499,off:40,rating:4.3,emoji:"🏏",tag:"Popular"},{id:8,name:"Atomic Habits",cat:"Books",price:399,old:699,off:43,rating:4.8,emoji:"📘",tag:"Bestseller"},{id:9,name:"Bluetooth Speaker",cat:"Electronics",price:1899,old:2999,off:37,rating:4.4,emoji:"🔊",tag:"Deal"},{id:10,name:"Casual Backpack",cat:"Fashion",price:1199,old:1799,off:33,rating:4.2,emoji:"🎒",tag:"New"},{id:11,name:"Wireless Earbuds",cat:"Electronics",price:999,old:1999,off:50,rating:4.5,emoji:"🎵",tag:"Hot Deal"},{id:12,name:"Football Size 5",cat:"Sports",price:799,old:1299,off:38,rating:4.6,emoji:"⚽",tag:"Popular"},{id:13,name:"The Alchemist",cat:"Books",price:299,old:399,off:25,rating:4.7,emoji:"📕",tag:"Bestseller"},{id:14,name:"Android Smartphone",cat:"Mobile",price:11999,old:15999,off:25,rating:4.4,emoji:"📲",tag:"New"},{id:15,name:"Laptop 15.6 inch",cat:"Electronics",price:45999,old:55999,off:18,rating:4.6,emoji:"💻",tag:"Featured"},{id:16,name:"Yoga Mat",cat:"Sports",price:699,old:999,off:30,rating:4.5,emoji:"🧘",tag:"Deal"}];
-const imageByCat={
- Fashion:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/fashion.jpg",
- Mobile:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/mobile.jpg",
- Electronics:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/electronics.jpg",
- Sports:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/sports.jpg",
- Books:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/books.jpg"
-};
-products.forEach(p=>p.image=imageByCat[p.cat]);
-function productImage(p){return '<img class="product-photo" src="'+p.image+'" alt="'+p.name+'" loading="lazy" onerror="this.outerHTML=\''+p.emoji+'\'">';}
-let cart=[],wishlist=new Set(),category="All",query="";const money=n=>"₹"+n.toLocaleString("en-IN");
-function render(){let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(query));document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="product"><div class="visual">'+productImage(p)+'<span class="tag">'+p.off+'% OFF</span><button class="heart" onclick="wish('+p.id+')" aria-label="Toggle wishlist">'+(wishlist.has(p.id)?"♥":"♡")+'</button></div><h3>'+p.name+'</h3><div class="rating">★ '+p.rating+' <span>('+((p.id*137).toLocaleString("en-IN"))+' reviews)</span></div><div class="prices"><strong>'+money(p.price)+'</strong><span class="old">'+money(p.old)+'</span><span class="off">'+p.off+'% OFF</span></div><button class="add" onclick="add('+p.id+')">🛒 Add to Cart</button></article>').join(""):'<p>No products found. Try another search or category.</p>';document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===category))}
-function minis(id,arr){document.getElementById(id).innerHTML=arr.map(p=>'<div class="mini"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></div>').join("")}
+const DATA_URL = "https://raw.githubusercontent.com/rohithotels/ecommersdata/main/data/products.json";
+const products = [];
+const categoryNames = {CAT001:"Fashion",CAT002:"Mobile",CAT003:"Electronics",CAT004:"Sports",CAT005:"Books"};
+const tags = ["Bestseller","Trending","Popular","New arrival","Featured"];
+let cart=[], wishlist=new Set(), category="All", query="";
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+
+function safeImageUrl(url){
+  try { const parsed=new URL(url); return ["https:","http:"].includes(parsed.protocol)?parsed.href:""; }
+  catch { return ""; }
+}
+function productImage(p){
+  const src=safeImageUrl(p.image);
+  const fallback='<div class="image-fallback" aria-label="Image unavailable">🛍️<small>Image unavailable</small></div>';
+  return src
+    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\''+fallback.replace(/'/g,"\\'")+'\'">'
+    : fallback;
+}
+async function loadProducts(){
+  const grid=document.getElementById("productGrid");
+  try{
+    const response=await fetch(DATA_URL,{cache:"no-store"});
+    if(!response.ok) throw new Error("Product catalogue returned "+response.status);
+    const records=await response.json();
+    products.push(...records.filter(p=>p.active!==false).map((p,i)=>({
+      ...p,id:p.id||String(i+1),cat:categoryNames[p.category_id]||"Other",
+      price:Number(p.price)||0,old:Number(p.mrp)||Number(p.price)||0,
+      off:Number(p.discount_percent)||0,rating:Number(p.rating)||0,
+      emoji:"🛍️",tag:p.tag||tags[i%tags.length]
+    })));
+    render();
+    minis("bestGrid",[products[0],products[8],products[19],products[20]].filter(Boolean));
+    minis("newGrid",[products[1],products[7],products[13],products[23]].filter(Boolean));
+    updateCart();
+  }catch(error){
+    console.error("Could not load product JSON:",error);
+    grid.innerHTML='<div class="catalog-error">We could not load the product catalogue. Please refresh the page or check the data repository.</div>';
+  }
+}
+function render(){
+  const list=products.filter(p=>(category==="All"||p.cat===category)&&
+    (p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)));
+  document.getElementById("productGrid").innerHTML=list.length?list.map(p=>
+    '<article class="product"><div class="visual">'+productImage(p)+
+    '<span class="tag">'+p.off+'% OFF</span><button class="heart" onclick="wish(\''+p.id+'\')" aria-label="Toggle wishlist">'+
+    (wishlist.has(p.id)?"♥":"♡")+'</button></div><h3>'+p.name+'</h3>'+
+    '<div class="rating">★ '+p.rating.toFixed(1)+' <span>Demo rating</span></div>'+
+    '<div class="prices"><strong>'+money(p.price)+'</strong><span class="old">'+money(p.old)+'</span>'+
+    '<span class="off">'+p.off+'% OFF</span></div><button class="add" onclick="add(\''+p.id+'\')">🛒 Add to Cart</button></article>'
+  ).join(""):'<p>No products found. Try another search or category.</p>';
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===category));
+}
+function minis(id,arr){
+  const el=document.getElementById(id); if(!el)return;
+  el.innerHTML=arr.map(p=>'<div class="mini"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></div>').join("");
+}
 function selectCat(c){category=c;query="";document.getElementById("searchInput").value="";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);document.getElementById("wishCount").textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
-function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div><button class="add" onclick="add('+p.id+')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div><button class="add" onclick="add(\''+p.id+'\')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});updateCart();toast("Product added to your cart")}
-function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return '<div class="cartRow"><div class="thumb">'+p.emoji+'</div><div><b>'+p.name+'</b><small>'+money(p.price)+' × '+x.qty+'</small><button onclick="qty('+p.id+',-1)">−</button> '+x.qty+' <button onclick="qty('+p.id+',1)">+</button></div><button class="remove" onclick="removeItem('+p.id+')">Remove</button></div>'}).join(""):'<p style="text-align:center;color:#777;padding:35px 8px">Your cart is empty. Add products you love!</p>';document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
-function qty(id,n){let x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCart()}function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}function openCart(){updateCart();document.getElementById("drawer").classList.add("open")}function closeCart(){document.getElementById("drawer").classList.remove("open")}function checkout(){toast(cart.length?"Checkout will be connected to the PHP + JSON backend.":"Your cart is empty.")}function toast(m){let t=document.getElementById("toastBox");t.textContent=m;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
-document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){category=b.dataset.filter;render()}});document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();category="All";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})});document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();category="All";render()});document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>selectCat(a.dataset.cat)));document.getElementById("subscribeForm").addEventListener("submit",e=>{e.preventDefault();toast("Thanks for subscribing!");e.target.reset()});render();minis("bestGrid",[products[0],products[3],products[7],products[12]]);minis("newGrid",[products[4],products[10],products[14],products[15]]);updateCart();
+function updateCart(){
+  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return '<div class="cartRow"><div class="thumb">'+(p?productImage(p):"🛍️")+'</div><div><b>'+p.name+'</b><small>'+money(p.price)+' × '+x.qty+'</small><button onclick="qty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="qty(\''+p.id+'\',1)">+</button></div><button class="remove" onclick="removeItem(\''+p.id+'\')">Remove</button></div>'}).join(""):'<p style="text-align:center;color:#777;padding:35px 8px">Your cart is empty. Add products you love!</p>';
+  document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0));
+}
+function qty(id,n){let x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){updateCart();document.getElementById("drawer").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function checkout(){toast(cart.length?"Checkout will be connected to the PHP + JSON backend.":"Your cart is empty.")}
+function toast(m){let t=document.getElementById("toastBox");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){category=b.dataset.filter;render()}});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();category="All";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})});
+document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();category="All";render()});
+document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>selectCat(a.dataset.cat)));
+document.getElementById("subscribeForm").addEventListener("submit",e=>{e.preventDefault();toast("Thanks for subscribing!");e.target.reset()});
+loadProducts();
