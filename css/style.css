@@ -247,3 +247,7 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 .tryon-selected-item b{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#7a36b9}
 .tryon-selected-item strong{font-size:13px;overflow-wrap:anywhere}
 .tryon-selected-item small{font-size:11px;color:#777}
+
+/* Never show a misleading illustrated outfit if the real 3D model fails to load. */
+.mannequin-wrap.is-3d-fallback #mannequinSvg,
+.mannequin-wrap.is-3d-fallback #tryon3dCanvas{visibility:hidden}
