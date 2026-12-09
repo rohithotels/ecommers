@@ -8,7 +8,7 @@ const imageByCat={
  Books:"https://raw.githubusercontent.com/rohithotels/ecommersdata/main/pictures/products/books.jpg"
 };
 products.forEach(p=>p.image=imageByCat[p.cat]);
-function productImage(p){return '<img class="product-photo" src="'+p.image+'" alt="'+p.name+'" loading="lazy">';}
+function productImage(p){return '<img class="product-photo" src="'+p.image+'" alt="'+p.name+'" loading="lazy" onerror="this.outerHTML=\''+p.emoji+'\'">';}
 let cart=[],wishlist=new Set(),category="All",query="";const money=n=>"₹"+n.toLocaleString("en-IN");
 function render(){let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(query));document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="product"><div class="visual">'+productImage(p)+'<span class="tag">'+p.off+'% OFF</span><button class="heart" onclick="wish('+p.id+')" aria-label="Toggle wishlist">'+(wishlist.has(p.id)?"♥":"♡")+'</button></div><h3>'+p.name+'</h3><div class="rating">★ '+p.rating+' <span>('+((p.id*137).toLocaleString("en-IN"))+' reviews)</span></div><div class="prices"><strong>'+money(p.price)+'</strong><span class="old">'+money(p.old)+'</span><span class="off">'+p.off+'% OFF</span></div><button class="add" onclick="add('+p.id+')">🛒 Add to Cart</button></article>').join(""):'<p>No products found. Try another search or category.</p>';document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===category))}
 function minis(id,arr){document.getElementById(id).innerHTML=arr.map(p=>'<div class="mini"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></div>').join("")}
