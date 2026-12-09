@@ -237,3 +237,13 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 
 /* The 3D model itself rotates; avoid a second CSS rotation on its canvas wrapper. */
 .mannequin-wrap.is-turning{animation:none}
+
+/* Product-accurate reference panel: show the exact selected catalogue image. */
+.tryon-selected-product{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;padding:10px;border:1px solid #e9e0f2;border-radius:13px;background:#fff;min-height:74px}
+.tryon-selected-empty{display:flex;align-items:center;color:#746b7c;font-size:13px;min-height:52px}
+.tryon-selected-item{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 220px}
+.tryon-selected-item img{width:68px;height:68px;object-fit:contain;background:#f7f4fa;border-radius:9px;border:1px solid #eee7f4}
+.tryon-selected-item span{display:grid;gap:3px;min-width:0}
+.tryon-selected-item b{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#7a36b9}
+.tryon-selected-item strong{font-size:13px;overflow-wrap:anywhere}
+.tryon-selected-item small{font-size:11px;color:#777}
