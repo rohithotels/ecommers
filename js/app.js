@@ -11,10 +11,9 @@ function safeImageUrl(url){
 }
 function productImage(p){
   const src=safeImageUrl(p.image);
-  const fallback='<div class="image-fallback" aria-label="Image unavailable">🛍️<small>Image unavailable</small></div>';
   return src
-    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\''+fallback.replace(/'/g,"\\'")+'\'">'
-    : fallback;
+    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'image-missing\')">'
+    : '<div class="image-fallback">🛍️<small>Image unavailable</small></div>';
 }
 async function loadProducts(){
   const grid=document.getElementById("productGrid");
