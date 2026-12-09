@@ -21,6 +21,7 @@ if(!canvas||!wrap)throw new Error("3D mannequin canvas is missing");
 let renderer,scene,camera,controls,pmrem,characterRoot,character,activeModel=null,loadToken=0,loadingModel=null,mixer=null;
 let latestState={model:"male",viewIndex:0,outfit:{}};
 let targetRotation=0,turn=null,spin=null,raf=0;
+const textureLoader=new THREE.TextureLoader();let outfitTextureToken=0;
 const loader=new GLTFLoader();
 const clock=new THREE.Clock();
 const $=s=>document.querySelector(s);
@@ -56,7 +57,7 @@ function prepareCharacter(root){
     o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
     if(Array.isArray(o.material))o.material=o.material.map(cloneMaterial);else o.material=cloneMaterial(o.material);
     const mats=Array.isArray(o.material)?o.material:[o.material];
-    o.userData.baseColors=mats.map(m=>m.color.clone());
+    o.userData.baseColors=mats.map(m=>m.color.clone());o.userData.baseMaterials=mats.map(m=>m.clone());
   });
 }
 async function loadCharacter(kind){
@@ -91,27 +92,49 @@ function recolorMesh(predicate,color){
     mats.forEach((m,i)=>{const base=o.userData.baseColors?.[i]??new THREE.Color("#ffffff");m.color.copy(base).multiply(tint)});
   });
 }
+function partGroupNames(slot,kind){
+  if(slot==="top")return ["Top_shirt","Top_tee",kind==="female"?"Outfit_formal":"Outfit_original"];
+  if(slot==="bottom")return ["Trousers"];
+  if(slot==="dress")return ["Outfit_formal","Outfit_original"];
+  if(slot==="shoes")return ["Shoes"];
+  if(slot==="bag")return ["Bag","Handbag"];
+  if(slot==="glasses")return ["Glasses","Sunglasses"];
+  return [];
+}
+function restoreOriginalMaterials(){
+  character?.traverse(o=>{if(!o.isMesh||!o.userData.baseMaterials)return;const base=o.userData.baseMaterials.map(m=>m.clone());o.material=Array.isArray(o.material)?base:base[0]});
+}
+function loadProductTexture(product,slot,token){
+  if(!product?.image||!character)return;
+  const names=partGroupNames(slot,activeModel),targets=[];
+  for(const name of names){const group=character.getObjectByName(name);if(group)group.traverse(o=>{if(o.isMesh)targets.push(o)})}
+  if(!targets.length)return;
+  textureLoader.load(product.image,texture=>{
+    if(token!==outfitTextureToken||!character)return;
+    texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer?.capabilities.getMaxAnisotropy?.()||1;
+    texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;
+    for(const mesh of targets){
+      const original=mesh.userData.baseMaterials||[];
+      const apply=base=>{const material=base.clone();material.map=texture;material.color.set("#ffffff");material.needsUpdate=true;return material};
+      mesh.material=Array.isArray(mesh.material)?original.map(apply):apply(original[0]||mesh.material);
+    }
+  },undefined,error=>console.warn("Could not load selected clothing image:",product.image,error));
+}
 function applyOutfit(outfit={},kind=activeModel){
   if(!character)return;
-  const selected=Object.entries(outfit).filter(([,p])=>p);
-  const dress=outfit.dress,top=outfit.top,bottom=outfit.bottom;
+  const token=++outfitTextureToken;
+  const top=outfit.top,bottom=outfit.bottom,dress=outfit.dress;
   let variant=kind==="female"?"formal":"original";
-  if(dress)variant="original";
+  if(dress)variant=kind==="female"?"formal":"original";
   else if(top)variant=/t[\s-]?shirt|tee/i.test(top.name)?"tee":"shirt";
   else if(bottom)variant="tee";
   const hasShirt=!!character.getObjectByName("Top_shirt"),hasTee=!!character.getObjectByName("Top_tee");
-  if((variant==="shirt"&&!hasShirt)||(variant==="tee"&&!hasTee))variant=kind==="female"?"formal":"original";
+  if(variant==="shirt"&&!hasShirt)variant=kind==="female"?"formal":"original";
+  if(variant==="tee"&&!hasTee)variant=kind==="female"?"formal":"original";
   const show=new Set(OUTFIT_PARTS[variant]||OUTFIT_PARTS.original),all=new Set(Object.values(OUTFIT_PARTS).flat());
   setMeshVisibility(show,all);
-  character.traverse(o=>{
-    if(!o.isMesh)return;const label=meshLabel(o),mats=Array.isArray(o.material)?o.material:[o.material];
-    mats.forEach((m,i)=>{const base=o.userData.baseColors?.[i];if(base)m.color.copy(base)});
-  });
-  if(top)recolorMesh(n=>/^Top_/.test(n)||/^Outfit_/.test(n),paletteColor(top));
-  if(dress)recolorMesh(n=>/^Outfit_/.test(n),paletteColor(dress));
-  if(bottom)recolorMesh(n=>n==="Trousers",paletteColor(bottom));
-  if(outfit.shoes)recolorMesh(n=>/Shoes|shoe|boot/i.test(n),paletteColor(outfit.shoes));
-  if(outfit.bag)recolorMesh(n=>/Bag|Handbag/i.test(n),paletteColor(outfit.bag));
+  restoreOriginalMaterials();
+  [["top",top],["bottom",bottom],["dress",dress],["shoes",outfit.shoes],["bag",outfit.bag],["glasses",outfit.glasses]].forEach(([slot,product])=>{if(product)loadProductTexture(product,slot,token)});
 }
 function setView(index,animate=true){
   const angles=[0,Math.PI,-Math.PI/2,Math.PI/2];const angle=angles[(Number(index)||0)%4]??0;
@@ -132,6 +155,7 @@ function update(state={}){
   if(!renderer)return;
   if(state.model!==activeModel){const wanted=state.model||"male";if(loadingModel!==wanted)loadCharacter(wanted).catch(error=>{console.error("3D avatar load failed",error);if(loadingModel===wanted)loadingModel=null;showStatus("3D model could not load. Showing the preview fallback.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
   if(Number(state.viewIndex)!==lastView){lastView=Number(state.viewIndex)||0;setView(lastView,true)}
+  applyOutfit(state.outfit||{},state.model||activeModel);
 }
 let lastView=0;
 function frame(){
