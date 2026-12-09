@@ -234,3 +234,6 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 .tryon3d-status[hidden]{display:none}
 .mannequin-wrap.is-3d-ready #mannequinSvg{display:none}
 @media(max-width:600px){.mannequin-wrap{height:390px}.tryon3d-status{font-size:10px;max-width:95%;white-space:normal;text-align:center}}
+
+/* The 3D model itself rotates; avoid a second CSS rotation on its canvas wrapper. */
+.mannequin-wrap.is-turning{animation:none}
