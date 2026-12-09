@@ -1,0 +1,204 @@
+%PDF-1.4
+%QUICKSHOPPING
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 5089 >>
+stream
+0.96 0.94 0.99 rg 0 0 842 595 re f
+0.16 0.06 0.27 rg 0 545 842 50 re f
+1.000 0.843 0.180 rg BT /F2 9 Tf 32 573 Td (QUICK SHOPPING / PROJECT DOCUMENTATION) Tj ET
+1.000 1.000 1.000 rg BT /F2 17 Tf 32 554 Td (Website Navigation Graph) Tj ET
+0.847 0.796 0.910 rg BT /F1 8 Tf 600 558 Td (Current pages and homepage interactions) Tj ET
+1.000 0.843 0.180 rg 0.392 0.094 0.710 RG 1 w 350 485 142 42 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 358 510 Td (HOME PAGE) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 358 494 Td (index.html) Tj ET
+0.945 0.910 0.988 rg 0.392 0.094 0.710 RG 1 w 350 425 142 34 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 358 442 Td (SHARED HEADER) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 358 434 Td (includes/header.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 485 m 421 459 l S [] 0 d
+0.910 0.945 1.000 rg 0.392 0.094 0.710 RG 1 w 28 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 36 367 Td (Products) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 36 349 Td (products/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 78 384 l S [] 0 d
+0.988 0.910 0.949 rg 0.392 0.094 0.710 RG 1 w 142 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 150 367 Td (Cart) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 150 349 Td (cart/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 192 384 l S [] 0 d
+0.988 0.910 0.949 rg 0.392 0.094 0.710 RG 1 w 256 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 264 367 Td (Wishlist) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 264 349 Td (wishlist/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 306 384 l S [] 0 d
+0.910 0.945 1.000 rg 0.392 0.094 0.710 RG 1 w 370 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 378 367 Td (Profile) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 378 349 Td (profile/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 420 384 l S [] 0 d
+0.910 0.945 1.000 rg 0.392 0.094 0.710 RG 1 w 484 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 492 367 Td (Login) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 492 349 Td (login/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 534 384 l S [] 0 d
+0.910 0.945 1.000 rg 0.392 0.094 0.710 RG 1 w 598 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 606 367 Td (Register) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 606 349 Td (register/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 648 384 l S [] 0 d
+0.894 0.961 0.918 rg 0.392 0.094 0.710 RG 1 w 712 340 100 44 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 720 367 Td (Track Order) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 720 349 Td (track-order/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 425 m 762 384 l S [] 0 d
+0.945 0.910 0.988 rg 0.392 0.094 0.710 RG 1 w 45 225 160 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 53 260 Td (Search / Categories) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 53 234 Td (Homepage filters) Tj ET
+0.945 0.910 0.988 rg 0.392 0.094 0.710 RG 1 w 240 225 160 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 248 260 Td (Product Cards) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 248 234 Td (Add to cart / wishlist) Tj ET
+0.988 0.910 0.949 rg 0.392 0.094 0.710 RG 1 w 435 225 160 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 443 260 Td (Cart Drawer) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 443 234 Td (Quantity / remove / total) Tj ET
+0.894 0.961 0.918 rg 0.392 0.094 0.710 RG 1 w 630 225 160 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 638 260 Td (Checkout Page) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 638 234 Td (checkout/index.html) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 205 251 m 240 251 l S [] 0 d
+0.471 0.424 0.525 RG 1 w [] 0 d 400 251 m 435 251 l S [] 0 d
+0.471 0.424 0.525 RG 1 w [] 0 d 595 251 m 630 251 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 592.5 256 Td (planned) Tj ET
+0.157 0.063 0.267 rg 0.157 0.063 0.267 RG 1 w 55 105 210 48 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 63 136 Td (SHARED FOOTER) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 63 114 Td (includes/footer.html) Tj ET
+1.000 1.000 1.000 rg BT /F2 9 Tf 67 136 Td (SHARED FOOTER) Tj ET
+0.910 0.945 1.000 rg 0.392 0.094 0.710 RG 1 w 315 105 210 48 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 323 136 Td (ACCOUNT JOURNEY) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 323 114 Td (profile -> login / register) Tj ET
+0.894 0.961 0.918 rg 0.392 0.094 0.710 RG 1 w 575 105 210 48 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 583 136 Td (GO DADDY BACKEND) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 583 114 Td (PHP API -> protected JSON) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 421 340 m 420 153 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 400.5 251.5 Td (account) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 762 340 m 680 153 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 701 251.5 Td (tracking) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 32 65 Td (Solid links show current navigation or homepage interactions. Checkout, authentication, payments and tracking still require backend integration.) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 32 49 Td (The homepage cart drawer is browser-only; the separate cart and checkout pages are currently UI prototypes.) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 32 20 Td (Frontend: rohithotels/ecommers | JSON data and pictures: rohithotels/ecommersdata) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 6159 >>
+stream
+0.96 0.94 0.99 rg 0 0 842 595 re f
+0.16 0.06 0.27 rg 0 545 842 50 re f
+1.000 0.843 0.180 rg BT /F2 9 Tf 32 573 Td (QUICK SHOPPING / PROJECT DOCUMENTATION) Tj ET
+1.000 1.000 1.000 rg BT /F2 17 Tf 32 554 Td (Logical ER Diagram \(JSON\)) Tj ET
+0.847 0.796 0.910 rg BT /F1 8 Tf 600 558 Td (Confirmed catalogue link; other schemas are placeholders) Tj ET
+0.894 0.961 0.918 rg 0.392 0.094 0.710 RG 1 w 35 430 170 75 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 43 488 Td (CATEGORIES) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 43 439 Td (PK id, name, slug\\nimage, active) Tj ET
+0.894 0.961 0.918 rg 0.392 0.094 0.710 RG 1 w 285 430 210 75 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 293 488 Td (PRODUCTS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 293 439 Td (PK id; FK category_id\\nname, price, mrp, discount, rating\\nimage, active) Tj ET
+0.471 0.424 0.525 RG 1 w [] 0 d 205 468 m 285 468 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 225 473 Td (1 : many) Tj ET
+0.392 0.094 0.710 rg BT /F2 8 Tf 35 405 Td (This is the only currently confirmed relationship: products.category_id matches an id in categories.json.) Tj ET
+0.910 0.945 1.000 rg 0.651 0.608 0.694 RG 1 w 35 315 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 43 353 Td (USERS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 43 324 Td (users.json / currently []) Tj ET
+0.910 0.945 1.000 rg 0.651 0.608 0.694 RG 1 w 195 315 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 203 353 Td (ADDRESSES) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 203 324 Td (addresses.json / currently []) Tj ET
+0.910 0.945 1.000 rg 0.651 0.608 0.694 RG 1 w 355 315 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 363 353 Td (CARTS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 363 324 Td (carts.json / currently []) Tj ET
+0.910 0.945 1.000 rg 0.651 0.608 0.694 RG 1 w 515 315 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 523 353 Td (WISHLISTS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 523 324 Td (wishlists.json / currently []) Tj ET
+0.910 0.945 1.000 rg 0.651 0.608 0.694 RG 1 w 675 315 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 683 353 Td (REVIEWS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 683 324 Td (reviews.json / currently []) Tj ET
+0.988 0.910 0.949 rg 0.651 0.608 0.694 RG 1 w 35 220 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 43 258 Td (ORDERS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 43 229 Td (orders.json / schema TBD) Tj ET
+0.988 0.910 0.949 rg 0.651 0.608 0.694 RG 1 w 195 220 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 203 258 Td (ORDER ITEMS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 203 229 Td (order_items.json / schema TBD) Tj ET
+0.988 0.910 0.949 rg 0.651 0.608 0.694 RG 1 w 355 220 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 363 258 Td (PAYMENTS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 363 229 Td (payments.json / schema TBD) Tj ET
+0.988 0.910 0.949 rg 0.651 0.608 0.694 RG 1 w 515 220 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 523 258 Td (DELIVERY) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 523 229 Td (delivery.json / schema TBD) Tj ET
+0.988 0.910 0.949 rg 0.651 0.608 0.694 RG 1 w 675 220 130 55 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 683 258 Td (INVENTORY) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 683 229 Td (inventory.json / schema TBD) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 165 342 m 195 342 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 160 347 Td (planned) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 165 330 m 355 342 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 240 341 Td (planned) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 165 320 m 515 342 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 320 336 Td (planned) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 165 315 m 675 342 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 400 333.5 Td (planned) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 100 315 m 100 275 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 80 300 Td (user ref) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 230 315 m 100 275 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 145 300 Td (address ref) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 100 275 m 100 248 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 80 266.5 Td (1 : many) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 165 247 m 195 247 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 160 252 Td (contains) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 325 247 m 355 247 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 320 252 Td (payment) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 325 235 m 515 235 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 400 240 Td (delivery) Tj ET
+0.471 0.424 0.525 RG 1 w [3 2] 0 d 495 247 m 675 247 l S [] 0 d
+0.157 0.063 0.267 rg BT /F1 6 Tf 565 252 Td (product ref) Tj ET
+0.945 0.910 0.988 rg 0.651 0.608 0.694 RG 1 w 35 105 130 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 43 140 Td (ADMINS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 43 114 Td (admins.json / fields TBD) Tj ET
+0.945 0.910 0.988 rg 0.651 0.608 0.694 RG 1 w 195 105 130 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 203 140 Td (COUPONS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 203 114 Td (coupons.json / fields TBD) Tj ET
+0.945 0.910 0.988 rg 0.651 0.608 0.694 RG 1 w 355 105 130 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 363 140 Td (SUBCATEGORIES) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 363 114 Td (subcategories.json / fields TBD) Tj ET
+0.945 0.910 0.988 rg 0.651 0.608 0.694 RG 1 w 515 105 130 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 523 140 Td (NOTIFICATIONS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 523 114 Td (notifications.json / fields TBD) Tj ET
+0.945 0.910 0.988 rg 0.651 0.608 0.694 RG 1 w 675 105 130 52 re B
+0.157 0.063 0.267 rg BT /F2 9 Tf 683 140 Td (SETTINGS) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 683 114 Td (settings.json / fields TBD) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 35 80 Td (Dashed links are suggested relationships only; they are not validated by current JSON fields.) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 35 65 Td (Most remaining JSON files are empty array placeholders; settings.json is an empty object.) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 35 50 Td (No cart_items.json exists in the repository. Define cart line items inside carts.json or add a collection intentionally.) Tj ET
+0.400 0.357 0.447 rg BT /F1 7 Tf 35 20 Td (PK = unique record ID | FK = reference ID | JSON collections are not MySQL tables) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000024 00000 n 
+0000000073 00000 n 
+0000000136 00000 n 
+0000000272 00000 n 
+0000005412 00000 n 
+0000005548 00000 n 
+0000011758 00000 n 
+0000011828 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+11903
+%%EOF
