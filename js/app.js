@@ -100,11 +100,10 @@ function showSuggestions(){
 }
 function runSearch(){
  const input=document.getElementById("searchInput"), select=document.getElementById("searchCategory");
- query=input.value.trim().toLowerCase();searchCategory=select.value;category="All";closeSuggestions();render();
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
- const url=new URL(location.href);query?url.searchParams.set("q",input.value.trim()):url.searchParams.delete("q");
- searchCategory!=="All"?url.searchParams.set("category",searchCategory):url.searchParams.delete("category");
- history.replaceState({}, "", url);
+ const url=new URL("products/index.html",document.baseURI);
+ if(input.value.trim())url.searchParams.set("q",input.value.trim());
+ if(select.value!=="All")url.searchParams.set("category",select.value);
+ location.href=url.href;
 }
 document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){category=b.dataset.filter;render()}});
 const searchInput=document.getElementById("searchInput"), suggestions=document.getElementById("searchSuggestions");
