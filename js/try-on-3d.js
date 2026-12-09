@@ -18,10 +18,11 @@ const canvas=document.querySelector("#tryon3dCanvas");
 const wrap=canvas?.closest(".mannequin-wrap");
 const status=document.querySelector("#tryon3dStatus");
 if(!canvas||!wrap)throw new Error("3D mannequin canvas is missing");
-let renderer,scene,camera,controls,pmrem,characterRoot,character,activeModel=null,loadToken=0;
+let renderer,scene,camera,controls,pmrem,characterRoot,character,activeModel=null,loadToken=0,loadingModel=null,mixer=null;
 let latestState={model:"male",viewIndex:0,outfit:{}};
 let targetRotation=0,turn=null,spin=null,raf=0;
 const loader=new GLTFLoader();
+const clock=new THREE.Clock();
 const $=s=>document.querySelector(s);
 function showStatus(message,show=true){if(status){status.textContent=message;status.hidden=!show}}
 function meshLabel(o){return o.name&&!/^mesh_\d|_\d+$/.test(o.name)?o.name:(o.parent?.name??o.name)}
@@ -59,6 +60,8 @@ function prepareCharacter(root){
   });
 }
 async function loadCharacter(kind){
+  if(loadingModel===kind)return;
+  loadingModel=kind;
   const token=++loadToken;showStatus("Loading realistic 3D model…");
   const gltf=await loader.loadAsync(MODEL_URLS[kind],event=>{if(event.total&&token===loadToken)showStatus("Loading 3D model "+Math.round(event.loaded/event.total*100)+"%…")});
   if(token!==loadToken)return;
@@ -69,7 +72,10 @@ async function loadCharacter(kind){
   const height=size.y||1.8;character.scale.setScalar(1.78/height);
   character.position.set(-center.x*character.scale.x,-box.min.y*character.scale.y,-center.z*character.scale.z);
   characterRoot.add(character);scene.add(characterRoot);
-  activeModel=kind;targetRotation=0;characterRoot.rotation.y=0;turn=null;spin=null;
+  activeModel=kind;loadingModel=null;targetRotation=0;characterRoot.rotation.y=0;turn=null;spin=null;
+  mixer=new THREE.AnimationMixer(character);
+  const idleClip=gltf.animations.find(clip=>/idle/i.test(clip.name))||gltf.animations[0];
+  if(idleClip)mixer.clipAction(idleClip).play();
   applyOutfit(latestState.outfit,kind);setView(latestState.viewIndex,false);
   showStatus("",false);
   wrap.classList.add("is-3d-ready");wrap.classList.remove("is-3d-fallback");
@@ -124,12 +130,13 @@ function spin360(){
 function update(state={}){
   latestState=state;
   if(!renderer)return;
-  if(state.model!==activeModel){loadCharacter(state.model||"male").catch(error=>{console.error("3D avatar load failed",error);showStatus("3D model could not load. Showing the preview fallback.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
+  if(state.model!==activeModel){const wanted=state.model||"male";if(loadingModel!==wanted)loadCharacter(wanted).catch(error=>{console.error("3D avatar load failed",error);if(loadingModel===wanted)loadingModel=null;showStatus("3D model could not load. Showing the preview fallback.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
   applyOutfit(state.outfit||{},state.model);
   if(Number(state.viewIndex)!==lastView){lastView=Number(state.viewIndex)||0;setView(lastView,true)}
 }
 let lastView=0;
 function frame(){
+  const dt=Math.min(clock.getDelta(),0.05);mixer?.update(dt);
   const now=performance.now();
   if(characterRoot&&spin){const p=Math.min(1,(now-spin.start)/spin.duration);const eased=p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;characterRoot.rotation.y=spin.from+Math.PI*2*eased;if(p>=1){characterRoot.rotation.y=spin.from;spin=null}}
   else if(characterRoot&&turn){const p=Math.min(1,(now-turn.start)/turn.duration);const eased=p*p*(3-2*p);characterRoot.rotation.y=turn.from+(turn.to-turn.from)*eased;if(p>=1){characterRoot.rotation.y=turn.to;turn=null}}
