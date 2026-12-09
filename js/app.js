@@ -27,9 +27,12 @@ async function loadProducts(){
       off:Number(p.discount_percent)||0,rating:Number(p.rating)||0,
       emoji:"🛍️",tag:p.tag||tags[i%tags.length]
     })));
+    if(!Array.isArray(records)||!records.length) throw new Error("The product catalogue is empty or invalid.");
     render();
-    minis("bestGrid",[products[0],products[8],products[19],products[20]].filter(Boolean));
-    minis("newGrid",[products[1],products[7],products[13],products[23]].filter(Boolean));
+    const bestSellers=products.filter(p=>/bestseller/i.test(p.tag)).sort((a,b)=>b.rating-a.rating).slice(0,4);
+    const newest=[...products].sort((a,b)=>Number(b.id.replace(/\\D/g,""))-Number(a.id.replace(/\\D/g,""))).slice(0,4);
+    minis("bestGrid",bestSellers);
+    minis("newGrid",newest);
     updateCart();
   }catch(error){
     console.error("Could not load product JSON:",error);
@@ -38,7 +41,8 @@ async function loadProducts(){
 }
 function render(){
   const list=products.filter(p=>(category==="All"||p.cat===category)&&
-    (p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)));
+    (p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)))
+    .sort((a,b)=>(Number(/featured/i.test(b.tag))-Number(/featured/i.test(a.tag))) || b.rating-a.rating);
   document.getElementById("productGrid").innerHTML=list.length?list.map(p=>
     '<article class="product"><div class="visual">'+productImage(p)+
     '<span class="tag">'+p.off+'% OFF</span><button class="heart" onclick="wish(\''+p.id+'\')" aria-label="Toggle wishlist">'+
@@ -54,11 +58,14 @@ function minis(id,arr){
   el.innerHTML=arr.map(p=>'<div class="mini"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></div>').join("");
 }
 function selectCat(c){category=c;query="";document.getElementById("searchInput").value="";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);document.getElementById("wishCount").textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
+function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);const count=document.getElementById("wishCount");if(count)count.textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
 function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div><button class="add" onclick="add(\''+p.id+'\')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});updateCart();toast("Product added to your cart")}
 function updateCart(){
-  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const cartCount=document.getElementById("cartCount");
+  if(cartCount) cartCount.textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const wishCount=document.getElementById("wishCount");
+  if(wishCount) wishCount.textContent=wishlist.size;
   document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return '<div class="cartRow"><div class="thumb">'+(p?productImage(p):"🛍️")+'</div><div><b>'+p.name+'</b><small>'+money(p.price)+' × '+x.qty+'</small><button onclick="qty(\''+p.id+'\',-1)">−</button> '+x.qty+' <button onclick="qty(\''+p.id+'\',1)">+</button></div><button class="remove" onclick="removeItem(\''+p.id+'\')">Remove</button></div>'}).join(""):'<p style="text-align:center;color:#777;padding:35px 8px">Your cart is empty. Add products you love!</p>';
   document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0));
 }
