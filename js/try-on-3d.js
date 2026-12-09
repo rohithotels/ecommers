@@ -76,7 +76,7 @@ async function loadCharacter(kind){
   mixer=new THREE.AnimationMixer(character);
   const idleClip=gltf.animations.find(clip=>/idle/i.test(clip.name))||gltf.animations[0];
   if(idleClip)mixer.clipAction(idleClip).play();
-  applyOutfit(latestState.outfit,kind);setView(latestState.viewIndex,false);
+  setView(latestState.viewIndex,false);
   showStatus("",false);
   wrap.classList.add("is-3d-ready");wrap.classList.remove("is-3d-fallback");
 }
@@ -131,7 +131,6 @@ function update(state={}){
   latestState=state;
   if(!renderer)return;
   if(state.model!==activeModel){const wanted=state.model||"male";if(loadingModel!==wanted)loadCharacter(wanted).catch(error=>{console.error("3D avatar load failed",error);if(loadingModel===wanted)loadingModel=null;showStatus("3D model could not load. Showing the preview fallback.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
-  applyOutfit(state.outfit||{},state.model);
   if(Number(state.viewIndex)!==lastView){lastView=Number(state.viewIndex)||0;setView(lastView,true)}
 }
 let lastView=0;
