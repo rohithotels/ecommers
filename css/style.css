@@ -281,3 +281,8 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 .home-carousel-arrow:focus-visible,.home-carousel-pause:focus-visible,.home-carousel-dots button:focus-visible,.home-slide-cta:focus-visible{outline:3px solid #ffd72e;outline-offset:3px}
 @media(max-width:700px){.home-carousel-section{padding:12px 0 8px}.home-carousel{height:390px;min-height:390px;border-radius:16px}.home-slide>img{object-position:58% center}.home-slide-shade{background:linear-gradient(90deg,rgba(24,8,39,.82),rgba(38,13,59,.35)),linear-gradient(0deg,rgba(22,8,34,.28),transparent 70%)}.home-slide-copy{left:22px;top:46%;width:83%}.home-slide-copy h1,.home-slide-copy h2{font-size:clamp(34px,9vw,48px);letter-spacing:-1.5px}.home-slide-copy p{font-size:13px;max-width:310px}.home-slide-kicker{font-size:9px;letter-spacing:1.4px}.home-slide-index{top:17px;right:17px;font-size:15px}.home-carousel-controls{bottom:14px;gap:9px;padding:6px 8px}.home-carousel-arrow,.home-carousel-pause{width:31px;height:31px}.home-carousel-dots{gap:6px}}
 @media(prefers-reduced-motion:reduce){.home-slide,.home-slide>img,.home-carousel-arrow,.home-carousel-pause,.home-slide-cta,.home-carousel-dots button{transition:none!important}.home-slide.is-active>img{transform:none}}
+
+/* Male fitting-room reference portrait supplied for QUICK SHOPPING. */
+#maleModelPhoto{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:4px 10px 28px;filter:drop-shadow(0 12px 14px #28104418)}
+.mannequin-wrap.is-male-photo #maleModelPhoto{display:block}
+.mannequin-wrap.is-male-photo #tryon3dCanvas,.mannequin-wrap.is-male-photo #mannequinSvg{display:none!important}

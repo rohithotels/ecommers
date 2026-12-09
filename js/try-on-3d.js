@@ -62,6 +62,17 @@ function prepareCharacter(root){
 }
 async function loadCharacter(kind){
   if(loadingModel===kind)return;
+  if(kind==="male"){
+    ++loadToken;
+    loadingModel=null;
+    if(characterRoot){scene.remove(characterRoot);characterRoot=null;character=null}
+    mixer=null;activeModel="male";targetRotation=0;turn=null;spin=null;
+    wrap.classList.add("is-male-photo");
+    wrap.classList.remove("is-3d-ready","is-3d-fallback");
+    showStatus("",false);
+    return;
+  }
+  wrap.classList.remove("is-male-photo");
   loadingModel=kind;
   const token=++loadToken;showStatus("Loading realistic 3D model…");
   const gltf=await loader.loadAsync(MODEL_URLS[kind],event=>{if(event.total&&token===loadToken)showStatus("Loading 3D model "+Math.round(event.loaded/event.total*100)+"%…")});
