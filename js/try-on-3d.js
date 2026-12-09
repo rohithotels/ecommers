@@ -4,8 +4,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const MODEL_URLS={
-  male:"https://raw.githubusercontent.com/memoriesrohit/avatar-studio/main/models/arjun_smart.glb",
-  female:"https://raw.githubusercontent.com/memoriesrohit/avatar-studio/main/models/sophia_formal.glb"
+  male:"https://raw.githubusercontent.com/memoriesrohit/avatar-studio/main/models/marcus_formal.glb",
+  female:"https://raw.githubusercontent.com/memoriesrohit/avatar-studio/main/models/olivia_smart.glb"
 };
 const OUTFIT_PARTS={
   original:["Outfit_original","Skin_original"],
@@ -21,7 +21,7 @@ if(!canvas||!wrap)throw new Error("3D mannequin canvas is missing");
 let renderer,scene,camera,controls,pmrem,characterRoot,character,activeModel=null,loadToken=0,loadingModel=null,mixer=null;
 let latestState={model:"male",viewIndex:0,outfit:{}};
 let targetRotation=0,turn=null,spin=null,raf=0;
-const textureLoader=new THREE.TextureLoader();let outfitTextureToken=0;
+
 const loader=new GLTFLoader();
 const clock=new THREE.Clock();
 const $=s=>document.querySelector(s);
@@ -70,7 +70,11 @@ async function loadCharacter(kind){
   characterRoot=new THREE.Group();character=gltf.scene;
   prepareCharacter(character);
   const box=new THREE.Box3().setFromObject(character),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  const height=size.y||1.8;character.scale.setScalar(1.78/height);
+  const height=size.y||1.8;const fitScale=1.78/height;
+  // Subtle proportional widening gives a fuller, more natural everyday body silhouette.
+  const bodyWidth=kind==="male"?1.045:1.055;
+  const bodyDepth=kind==="male"?1.025:1.035;
+  character.scale.set(fitScale*bodyWidth,fitScale,fitScale*bodyDepth);
   character.position.set(-center.x*character.scale.x,-box.min.y*character.scale.y,-center.z*character.scale.z);
   characterRoot.add(character);scene.add(characterRoot);
   activeModel=kind;loadingModel=null;targetRotation=0;characterRoot.rotation.y=0;turn=null;spin=null;
@@ -93,50 +97,11 @@ function recolorMesh(predicate,color){
     mats.forEach((m,i)=>{const base=o.userData.baseColors?.[i]??new THREE.Color("#ffffff");m.color.copy(base).multiply(tint)});
   });
 }
-function partGroupNames(slot,kind){
-  if(slot==="top")return ["Top_shirt","Top_tee",kind==="female"?"Outfit_formal":"Outfit_original"];
-  if(slot==="bottom")return ["Trousers"];
-  if(slot==="dress")return ["Outfit_formal","Outfit_original"];
-  if(slot==="shoes")return ["Shoes"];
-  if(slot==="bag")return ["Bag","Handbag"];
-  if(slot==="glasses")return ["Glasses","Sunglasses"];
-  return [];
-}
-function restoreOriginalMaterials(){
-  character?.traverse(o=>{if(!o.isMesh||!o.userData.baseMaterials)return;const base=o.userData.baseMaterials.map(m=>m.clone());o.material=Array.isArray(o.material)?base:base[0]});
-}
-function loadProductTexture(product,slot,token){
-  if(!product?.image||!character)return;
-  const names=partGroupNames(slot,activeModel),targets=[];
-  for(const name of names){const group=character.getObjectByName(name);if(group)group.traverse(o=>{if(o.isMesh)targets.push(o)})}
-  if(!targets.length)return;
-  textureLoader.load(product.image,texture=>{
-    if(token!==outfitTextureToken||!character)return;
-    texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer?.capabilities.getMaxAnisotropy?.()||1;
-    texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;
-    for(const mesh of targets){
-      const original=mesh.userData.baseMaterials||[];
-      const apply=base=>{const material=base.clone();material.map=texture;material.color.set("#ffffff");material.needsUpdate=true;return material};
-      mesh.material=Array.isArray(mesh.material)?original.map(apply):apply(original[0]||mesh.material);
-    }
-  },undefined,error=>console.warn("Could not load selected clothing image:",product.image,error));
-}
-function applyOutfit(outfit={},kind=activeModel){
-  if(!character)return;
-  const token=++outfitTextureToken;
-  const top=outfit.top,bottom=outfit.bottom,dress=outfit.dress;
-  let variant=kind==="female"?"formal":"original";
-  if(dress)variant=kind==="female"?"formal":"original";
-  else if(top)variant=/t[\s-]?shirt|tee/i.test(top.name)?"tee":"shirt";
-  else if(bottom)variant="tee";
-  const hasShirt=!!character.getObjectByName("Top_shirt"),hasTee=!!character.getObjectByName("Top_tee");
-  if(variant==="shirt"&&!hasShirt)variant=kind==="female"?"formal":"original";
-  if(variant==="tee"&&!hasTee)variant=kind==="female"?"formal":"original";
-  const show=new Set(OUTFIT_PARTS[variant]||OUTFIT_PARTS.original),all=new Set(Object.values(OUTFIT_PARTS).flat());
-  setMeshVisibility(show,all);
-  restoreOriginalMaterials();
-  [["top",top],["bottom",bottom],["dress",dress],["shoes",outfit.shoes],["bag",outfit.bag],["glasses",outfit.glasses]].forEach(([slot,product])=>{if(product)loadProductTexture(product,slot,token)});
-}
+// Catalogue photos are 2D references, not garment UV maps. Do not stretch them over
+// unrelated body meshes: that creates mismatched colours and broken-looking outfits.
+// The original product photo is kept unchanged in the wardrobe preview until an AI try-on
+// service is configured to generate a true on-model result.
+function applyOutfit(){ /* intentionally no 2D-to-3D texture substitution */ }
 function setView(index,animate=true){
   const angles=[0,Math.PI,-Math.PI/2,Math.PI/2];const angle=angles[(Number(index)||0)%4]??0;
   spin=null;
