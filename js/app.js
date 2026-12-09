@@ -15,13 +15,26 @@ function productImage(p){
     ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'image-missing\')">'
     : '<div class="image-fallback">🛍️<small>Image unavailable</small></div>';
 }
+async function keepProductsWithWorkingImages(items){
+  const checks=await Promise.all(items.map(p=>new Promise(resolve=>{
+    if(!p.image||!/^https?:\/\//i.test(p.image)){resolve(null);return;}
+    const image=new Image();let settled=false;
+    const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);resolve(ok?p:null)};
+    const timer=setTimeout(()=>finish(false),9000);
+    image.onload=()=>finish(image.naturalWidth>0&&image.naturalHeight>0);
+    image.onerror=()=>finish(false);
+    image.src=p.image;
+  })));
+  return checks.filter(Boolean);
+}
 async function loadProducts(){
   const grid=document.getElementById("productGrid");
   try{
     const response=await fetch(DATA_URL,{cache:"no-store"});
     if(!response.ok) throw new Error("Product catalogue returned "+response.status);
     const records=await response.json();
-    products.push(...records.filter(p=>p.active!==false).map((p,i)=>({
+    const visibleRecords=await keepProductsWithWorkingImages(records.filter(p=>p.active!==false));
+    products.push(...visibleRecords.map((p,i)=>({
       ...p,id:p.id||String(i+1),cat:categoryNames[p.category_id]||"Other",
       price:Number(p.price)||0,old:Number(p.mrp)||Number(p.price)||0,
       off:Number(p.discount_percent)||0,rating:Number(p.rating)||0,
