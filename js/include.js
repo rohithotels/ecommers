@@ -1,14 +1,1 @@
-(async function () {
-  const [header, footer] = await Promise.all([
-    fetch("includes/header.html").then(r => { if (!r.ok) throw new Error("header"); return r.text(); }),
-    fetch("includes/footer.html").then(r => { if (!r.ok) throw new Error("footer"); return r.text(); })
-  ]);
-  document.getElementById("site-header").innerHTML = header;
-  document.getElementById("site-footer").innerHTML = footer;
-  const app = document.createElement("script");
-  app.src = "js/app.js";
-  document.body.appendChild(app);
-})().catch(error => {
-  console.error(error);
-  document.body.insertAdjacentHTML("afterbegin", '<p style="padding:12px;background:#fee;color:#900">Could not load shared page sections. Please run this site through a web server.</p>');
-});
+(function(){const base=document.baseURI;window.goTo=p=>location.href=new URL(p,base).href;Promise.all([fetch(new URL("includes/header.html",base)).then(r=>{if(!r.ok)throw Error("header");return r.text()}),fetch(new URL("includes/footer.html",base)).then(r=>{if(!r.ok)throw Error("footer");return r.text()})]).then(([h,f])=>{document.getElementById("site-header").innerHTML=h;document.getElementById("site-footer").innerHTML=f;const s=document.createElement("script");s.src=new URL(document.body.dataset.page==="home"?"js/app.js":"js/site.js",base).href;document.body.appendChild(s)}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("afterbegin",'<p style="padding:12px;background:#fee;color:#900">Could not load shared page sections. Run through a web server.</p>')})})();
