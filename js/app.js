@@ -56,11 +56,11 @@ function render(){
 }
 function minis(id,arr){
   const el=document.getElementById(id); if(!el)return;
-  el.innerHTML=arr.map(p=>'<div class="mini"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></div>').join("");
+  el.innerHTML=arr.map(p=>'<a class="mini mini-link" href="product/index.html?id='+encodeURIComponent(p.id)+'"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></a>').join("");
 }
 function selectCat(c){category=c;query="";document.getElementById("searchInput").value="";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);const count=document.getElementById("wishCount");if(count)count.textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
-function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div><button class="add" onclick="add(\''+p.id+'\')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function showWishlist(){if(!wishlist.size){toast("Your wishlist is empty.");return}category="All";query="";document.getElementById("searchInput").value="";render();document.getElementById("productGrid").innerHTML=products.filter(p=>wishlist.has(p.id)).map(p=>'<article class="product"><a class="product-open" href="product/index.html?id='+encodeURIComponent(p.id)+'"><div class="visual">'+productImage(p)+'</div><h3>'+p.name+'</h3><div class="prices"><strong>'+money(p.price)+'</strong></div></a><button class="add" onclick="add(\''+p.id+'\')">Add to Cart</button></article>').join("");document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function saveCart(){localStorage.setItem("quickShoppingCart",JSON.stringify(cart))}
 function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});saveCart();updateCart();toast("Product added to your cart")}
 function updateCart(){
