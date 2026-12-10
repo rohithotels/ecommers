@@ -9,10 +9,14 @@ function safeImageUrl(url){
   try { const parsed=new URL(url); return ["https:","http:"].includes(parsed.protocol)?parsed.href:""; }
   catch { return ""; }
 }
+function imageFallback(image){
+  image.onerror=null;
+  image.outerHTML='<div class="image-fallback">🛍️<small>Image unavailable</small></div>';
+}
 function productImage(p){
   const src=safeImageUrl(p.image);
   return src
-    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.outerHTML=\\'<div class=&quot;image-fallback&quot;>🛍️<small>Image unavailable</small></div>\\'">'
+    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imageFallback(this)">'
     : '<div class="image-fallback">🛍️<small>Image unavailable</small></div>';
 }
 async function keepProductsWithWorkingImages(items){
