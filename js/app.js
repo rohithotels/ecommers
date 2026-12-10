@@ -42,7 +42,7 @@ async function loadProducts(){
     const seenNames=new Set(),seenImages=new Set();
     const uniqueRecords=records.filter(p=>{
       if(!p||p.active===false)return false;
-      const nameKey=String(p.name||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+      const nameKey=String(p.name||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
       let imageKey="";
       try{const u=new URL(p.image);imageKey=u.origin+u.pathname}catch{}
       if(!nameKey||seenNames.has(nameKey)||(imageKey&&seenImages.has(imageKey)))return false;
