@@ -38,8 +38,19 @@ async function loadProducts(){
     if(!response.ok) throw new Error("Product catalogue returned "+response.status);
     const records=await response.json();
     if(!Array.isArray(records)) throw new Error("The product catalogue is not a valid JSON array.");
-    // Keep every active product visible even if an external image is slow or unavailable.
-    const visibleRecords=records.filter(p=>p&&p.active!==false);
+    // Deduplicate by product name and source image (ignoring image resize/query parameters).
+    const seenNames=new Set(),seenImages=new Set();
+    const uniqueRecords=records.filter(p=>{
+      if(!p||p.active===false)return false;
+      const nameKey=String(p.name||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+      let imageKey="";
+      try{const u=new URL(p.image);imageKey=u.origin+u.pathname}catch{}
+      if(!nameKey||seenNames.has(nameKey)||(imageKey&&seenImages.has(imageKey)))return false;
+      seenNames.add(nameKey);if(imageKey)seenImages.add(imageKey);
+      return true;
+    });
+    // Only show products whose actual image loads successfully in the browser.
+    const visibleRecords=await keepProductsWithWorkingImages(uniqueRecords);
     products.length=0;
     products.push(...visibleRecords.map((p,i)=>({
       ...p,id:p.id||String(i+1),cat:categoryNames[p.category_id]||"Other",
@@ -47,7 +58,7 @@ async function loadProducts(){
       off:Number(p.discount_percent)||0,rating:Number(p.rating)||0,
       emoji:"🛍️",tag:p.tag||tags[i%tags.length]
     })));
-    if(!records.length) throw new Error("The product catalogue is empty.");
+    if(!products.length) throw new Error("No products with working images were found in the catalogue.");
     render();
     const bestSellers=products.filter(p=>/bestseller/i.test(p.tag)).sort((a,b)=>b.rating-a.rating).slice(0,4);
     const newest=[...products].sort((a,b)=>Number(b.id.replace(/\\D/g,""))-Number(a.id.replace(/\\D/g,""))).slice(0,4);
