@@ -12,7 +12,7 @@ function safeImageUrl(url){
 function productImage(p){
   const src=safeImageUrl(p.image);
   return src
-    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'image-missing\')">'
+    ? '<img class="product-photo" src="'+src+'" alt="'+(p.image_alt||p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.outerHTML=\\'<div class=&quot;image-fallback&quot;>🛍️<small>Image unavailable</small></div>\\'">'
     : '<div class="image-fallback">🛍️<small>Image unavailable</small></div>';
 }
 async function keepProductsWithWorkingImages(items){
@@ -33,14 +33,17 @@ async function loadProducts(){
     const response=await fetch(DATA_URL,{cache:"no-store"});
     if(!response.ok) throw new Error("Product catalogue returned "+response.status);
     const records=await response.json();
-    const visibleRecords=await keepProductsWithWorkingImages(records.filter(p=>p.active!==false));
+    if(!Array.isArray(records)) throw new Error("The product catalogue is not a valid JSON array.");
+    // Keep every active product visible even if an external image is slow or unavailable.
+    const visibleRecords=records.filter(p=>p&&p.active!==false);
+    products.length=0;
     products.push(...visibleRecords.map((p,i)=>({
       ...p,id:p.id||String(i+1),cat:categoryNames[p.category_id]||"Other",
       price:Number(p.price)||0,old:Number(p.mrp)||Number(p.price)||0,
       off:Number(p.discount_percent)||0,rating:Number(p.rating)||0,
       emoji:"🛍️",tag:p.tag||tags[i%tags.length]
     })));
-    if(!Array.isArray(records)||!records.length) throw new Error("The product catalogue is empty or invalid.");
+    if(!records.length) throw new Error("The product catalogue is empty.");
     render();
     const bestSellers=products.filter(p=>/bestseller/i.test(p.tag)).sort((a,b)=>b.rating-a.rating).slice(0,4);
     const newest=[...products].sort((a,b)=>Number(b.id.replace(/\\D/g,""))-Number(a.id.replace(/\\D/g,""))).slice(0,4);
