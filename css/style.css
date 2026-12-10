@@ -286,3 +286,10 @@ footer{background:#24103b;color:#f5effb;padding:32px 0 16px}.footgrid{display:gr
 #maleModelPhoto{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:4px 10px 28px;filter:drop-shadow(0 12px 14px #28104418)}
 .mannequin-wrap.is-male-photo #maleModelPhoto{display:block}
 .mannequin-wrap.is-male-photo #tryon3dCanvas,.mannequin-wrap.is-male-photo #mannequinSvg{display:none!important}
+
+/* Real 3D human-only virtual fitting stage */
+.mannequin-wrap #mannequinSvg,.mannequin-wrap #maleModelPhoto{display:none!important}
+.mannequin-wrap.is-male-photo #tryon3dCanvas{display:block!important}
+.mannequin-wrap.is-3d-fallback #tryon3dCanvas{visibility:hidden}
+.mannequin-wrap.is-3d-fallback .tryon3d-status{display:block!important;white-space:normal;line-height:1.45;text-align:center}
+.tryon3d-status{max-width:min(92%,420px)}
