@@ -151,7 +151,7 @@ function spin360(){
 function update(state={}){
   latestState=state;
   if(!renderer)return;
-  if(state.model!==activeModel){const wanted=state.model||"male";if(loadingModel!==wanted)loadCharacter(wanted).catch(error=>{console.error("3D avatar load failed",error);if(loadingModel===wanted)loadingModel=null;showStatus("3D model could not load. Showing the preview fallback.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
+  if(state.model!==activeModel){const wanted=state.model||"male";if(loadingModel!==wanted)loadCharacter(wanted).catch(error=>{console.error("3D avatar load failed",error);if(loadingModel===wanted)loadingModel=null;showStatus("Realistic 3D model could not load. Check your connection and refresh.");wrap.classList.remove("is-3d-ready");wrap.classList.add("is-3d-fallback")});return}
   if(Number(state.viewIndex)!==lastView){lastView=Number(state.viewIndex)||0;setView(lastView,true)}
   applyOutfit(state.outfit||{},state.model||activeModel);
 }
