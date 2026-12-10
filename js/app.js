@@ -60,10 +60,6 @@ async function loadProducts(){
     })));
     if(!products.length) throw new Error("No products with working images were found in the catalogue.");
     render();
-    const bestSellers=products.filter(p=>/bestseller/i.test(p.tag)).sort((a,b)=>b.rating-a.rating).slice(0,4);
-    const newest=[...products].sort((a,b)=>Number(b.id.replace(/\\D/g,""))-Number(a.id.replace(/\\D/g,""))).slice(0,4);
-    minis("bestGrid",bestSellers);
-    minis("newGrid",newest);
     updateCart();
   }catch(error){
     console.error("Could not load product JSON:",error);
@@ -84,10 +80,6 @@ function render(){
     (wishlist.has(p.id)?"♥":"♡")+'</button><button class="add" onclick="add(\''+p.id+'\')">🛒 Add to Cart</button></article>'
   ).join(""):'<p>No products found. Try another search or category.</p>';
   document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===category));
-}
-function minis(id,arr){
-  const el=document.getElementById(id); if(!el)return;
-  el.innerHTML=arr.map(p=>'<a class="mini mini-link" href="product/index.html?id='+encodeURIComponent(p.id)+'"><span>'+productImage(p)+'</span><b>'+p.name+'</b><small>'+money(p.price)+'</small></a>').join("");
 }
 function selectCat(c){category=c;query="";document.getElementById("searchInput").value="";render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function wish(id){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);const count=document.getElementById("wishCount");if(count)count.textContent=wishlist.size;render();toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
