@@ -112,7 +112,7 @@ function applyOutfit(outfit={},kind=activeModel){
   let preset="formal";
   if(selected){
     if(outfit.dress)preset="original";
-    else if(outfit.top)preset=/t-?shirt|tee|hoodie|sweatshirt/i.test(selected.name)?"tee":"shirt";
+    else if(outfit.top)preset=/jacket|blazer|coat|suit/i.test(selected.name)?"formal":(/t-?shirt|tee|hoodie|sweatshirt/i.test(selected.name)?"tee":"shirt");
     else if(outfit.bottom)preset="shirt";
   }
   const available=new Set();
