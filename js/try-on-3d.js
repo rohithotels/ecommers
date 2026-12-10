@@ -62,16 +62,6 @@ function prepareCharacter(root){
 }
 async function loadCharacter(kind){
   if(loadingModel===kind)return;
-  if(kind==="male"){
-    ++loadToken;
-    loadingModel=null;
-    if(characterRoot){scene.remove(characterRoot);characterRoot=null;character=null}
-    mixer=null;activeModel="male";targetRotation=0;turn=null;spin=null;
-    wrap.classList.add("is-male-photo");
-    wrap.classList.remove("is-3d-ready","is-3d-fallback");
-    showStatus("",false);
-    return;
-  }
   wrap.classList.remove("is-male-photo");
   loadingModel=kind;
   const token=++loadToken;showStatus("Loading realistic 3D model…");
@@ -112,7 +102,38 @@ function recolorMesh(predicate,color){
 // unrelated body meshes: that creates mismatched colours and broken-looking outfits.
 // The original product photo is kept unchanged in the wardrobe preview until an AI try-on
 // service is configured to generate a true on-model result.
-function applyOutfit(){ /* intentionally no 2D-to-3D texture substitution */ }
+function applyOutfit(outfit={},kind=activeModel){
+  if(!character)return;
+  // These rigged Rocketbox models contain fitted, swappable garment meshes:
+  // original outfit, formal suit, white shirt + trousers, and white T-shirt + trousers.
+  // Choose a real fitted garment silhouette by the selected product category; never
+  // project a flat catalogue photograph onto unrelated body geometry.
+  const selected=outfit.top||outfit.bottom||outfit.dress;
+  let preset="formal";
+  if(selected){
+    if(outfit.dress)preset="original";
+    else if(outfit.top)preset=/t-?shirt|tee|hoodie|sweatshirt/i.test(selected.name)?"tee":"shirt";
+    else if(outfit.bottom)preset="shirt";
+  }
+  const available=new Set();
+  character.traverse(o=>{if(o.isMesh)available.add(meshLabel(o))});
+  if(preset==="formal"&&!available.has("Outfit_formal"))preset="original";
+  if((preset==="shirt"||preset==="tee")&&!available.has(preset==="shirt"?"Top_shirt":"Top_tee"))preset="original";
+  const show=new Set(OUTFIT_PARTS[preset]||OUTFIT_PARTS.original);
+  const all=new Set(Object.values(OUTFIT_PARTS).flat());
+  character.traverse(o=>{
+    if(!o.isMesh)return;
+    const label=meshLabel(o);
+    if(all.has(label))o.visible=show.has(label);
+    if(label==="Trousers"){
+      const mats=Array.isArray(o.material)?o.material:[o.material];
+      mats.forEach((m,i)=>{
+        const base=o.userData.baseColors?.[i];
+        if(base)m.color.copy(base).multiply(new THREE.Color("#3a3b40"));
+      });
+    }
+  });
+}
 function setView(index,animate=true){
   const angles=[0,Math.PI,-Math.PI/2,Math.PI/2];const angle=angles[(Number(index)||0)%4]??0;
   spin=null;
